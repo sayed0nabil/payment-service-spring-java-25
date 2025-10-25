@@ -1,0 +1,74 @@
+# .gitignore for a Spring (Maven) Java project
+# Generated to ignore build outputs, IDE files, OS artifacts, and common sensitive files.
+
+### Build / package ###
+/target/
+*.jar
+*.war
+*.ear
+
+### Maven wrapper (optional) ###
+# If you commit the wrapper jar you can remove this entry. Many projects keep the wrapper committed.
+#mvnw
+#mvnw.cmd
+#.mvn/wrapper/maven-wrapper.jar
+
+### Generated sources ###
+/generated-sources/
+/generated-test-sources/
+
+### IDEs and editors ###
+# IntelliJ IDEA
+/.idea/
+*.iml
+*.iws
+/out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+### OS files ###
+.DS_Store
+Thumbs.db
+desktop.ini
+
+### Logs and databases ###
+*.log
+*.sql
+*.sqlite
+
+### Test reports / coverage ###
+/target/surefire-reports/
+/target/failsafe-reports/
+jacoco.exec
+coverage/
+
+### Temporary files ###
+*.tmp
+*.swp
+*~
+
+### Secret or sensitive files ###
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.p12
+
+### Common tooling caches ###
+.gradle/
+.gradle
+.build/
+
+### Misc ###
+# Editor backups
+# (duplicate '*~' removed)
+
+# Keep this file minimal and project-specific entries only. Remove or adjust entries if you intentionally commit
+# certain files (for example the Maven wrapper jar or specific IDE project files) for your team.

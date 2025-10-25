@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  payment-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # To skip tests during the docker build, set SKIP_TESTS=true
+        SKIP_TESTS: "false"
+    image: payment-service:latest
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+

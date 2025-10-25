@@ -1,0 +1,55 @@
+Project Requirements
+
+Domain: Payment entity with fields: id (UUID), productName, quantity, amount, status
+
+Architecture: MVC pattern
+
+Repository: In-memory
+
+Create a PaymentService with full CRUD operations
+
+Create payment
+
+Get payment by ID
+
+Update payment
+
+Delete payment
+
+Get all payments
+
+Input validations + custom exception handling (NotFound, BadRequest)
+
+Expose REST API in PaymentController
+
+Add Swagger UI documentation for all endpoints (OpenAPI 3)
+
+Create full unit testing for all layers using JUnit 5 + Mockito
+
+Achieve 100% test coverage
+
+Use DTOs for request and response mapping
+
+Add service interface + implementation
+
+Use Lombok to reduce boilerplate
+
+Use modern Spring Boot annotations (Spring Boot 3 style)
+
+Return correct HTTP status codes
+
+with a good project structure folder
+
+
+Project Output
+Generate:
+
+Full working code for all modules with clean formatting
+
+Full JUnit test classes for controller + service + repository (mocking where needed)
+
+Extra
+
+Add meaningful logs in service operations
+
+Use Java 25 features where beneficial (records allowed for DTOs)

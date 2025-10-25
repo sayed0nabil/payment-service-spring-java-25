@@ -1,0 +1,60 @@
+# Ignore target build output and other files that should not be sent to the Docker daemon
+target/
+*.jar
+*.war
+*.ear
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Git
+.git
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven wrapper artifacts (if you don't commit the wrapper jar)
+.mvn/wrapper/maven-wrapper.jar
+# Multi-stage Dockerfile for a Spring (Maven) Boot project
+# Logs
+*.log
+
+# Ignore local environment files and secrets
+.env
+.env.*
+
+# Exclude Dockerfile itself from context ignores if needed (by default it's included)
+# - Build stage runs tests and produces the fat jar
+# - Runtime stage uses a slim JRE
+
+# Use an official Maven image with JDK 17 for building and running tests
+FROM maven:3.8.8-jdk-17 AS builder
+WORKDIR /workspace
+
+# Copy pom and wrapper first to leverage Docker layer caching
+COPY pom.xml mvnw* ./
+COPY .mvn .mvn
+
+# Download dependencies (runs quickly on cache hits)
+RUN mvn -B -e -DskipTests=false dependency:go-offline
+
+# Copy the source and run the build (tests will run as part of the package phase)
+COPY src ./src
+RUN mvn -B -DskipTests=false clean package
+
+# Final runtime image
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+
+# Copy the built jar from the builder stage. Use a wildcard to pick the built artifact.
+COPY --from=builder /workspace/target/*.jar ./app.jar
+
+# Expose port 3000 (the app will be started on this port via JVM arg)
+EXPOSE 3000
+
+# Run the Spring Boot jar and force it to use port 3000 so the container listens there
+ENTRYPOINT ["java", "-Dserver.port=3000", "-jar", "/app/app.jar"]
+
